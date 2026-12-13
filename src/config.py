@@ -12,5 +12,5 @@ def carregar_configuracao() -> dict:
             "Credencial GEMINI_API_KEY ausente ou não configurada. "
             "Copie .env.example para .env e informe sua chave válida."
         )
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    model = os.getenv("GEMINI_MODEL", "models/gemini-3.5-flash-lite").strip()
     return {"api_key": api_key, "model": model}
