@@ -26,7 +26,7 @@ Regras deterministicas (expressoes regulares ou listas de palavras-chave) falham
 * Uma chave de API gratuita do Google AI Studio (`GEMINI_API_KEY`)
 
 ### Passo a passo
-A€`bash
+Aï¿½`bash
 # 1. Clone o repositorio
 git clone https://github.com/Carregosa/P0-Primeiro-Fluxo-LLM.git
 cd P0-Primeiro-Fluxo-LLM
@@ -106,4 +106,4 @@ pythest -v
 * Nao ha mecanismo de *retry* automatico em caso de instabilidade temporaria da API.
 
 ## 11. Video de Demonstracao
-* **Link) YouTube - Nao Listado):** [INSERIR_LINK_DO_YOUTUBE_AQUI]
+* **Link) YouTube - Nao Listado):** https://youtu.be/1tgllje-B_k
