@@ -1,4 +1,5 @@
-﻿import sys
+﻿import argparse
+import sys
 from src.config import carregar_configuracao, ConfigError
 from src.llm_client import (
     processar_triagem,
@@ -6,7 +7,11 @@ from src.llm_client import (
     ComunicacaoLLMError,
 )
 
-def executar_cli() -> int:
+def executar_cli(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Triagem Inteligente de Chamados de TI")
+    parser.add_argument("--texto", type=str, help="Relato do problema para análise direta")
+    args = parser.parse_args(argv)
+
     print("=== Triagem Inteligente de Chamados de TI ===")
     try:
         config = carregar_configuracao()
@@ -14,11 +19,14 @@ def executar_cli() -> int:
         print(f"\n[ERRO DE CONFIGURAÇÃO] {e}", file=sys.stderr)
         return 1
 
-    try:
-        relato = input("\nDescreva o problema relatado pelo usuário: ")
-    except (EOFError, KeyboardInterrupt):
-        print("\nOperação cancelada pelo usuário.")
-        return 1
+    if args.texto is not None:
+        relato = args.texto
+    else:
+        try:
+            relato = input("\nDescreva o problema relatado pelo usuário: ")
+        except (EOFError, KeyboardInterrupt):
+            print("\nOperação cancelada pelo usuário.")
+            return 1
 
     try:
         print("\nAnalisando relato com LLM...")
